@@ -11,6 +11,10 @@
             <a href="{{ route('orders.selectVendor') }}" class="btn btn-sm btn-primary">
                 + Tambah Pesanan
             </a>
+
+            <a href="{{ route('orders.scanMenu') }}" class="btn btn-info btn-sm">
+                Scan Menu
+            </a>
         </div>
 
         @if(session('success'))
@@ -42,17 +46,17 @@
 
                     <td>
                         @if($order->status == 'pending')
-                            <span class="badge bg-warning text-dark">
-                                Pending
-                            </span>
+                        <span class="badge bg-warning text-dark">
+                            Pending
+                        </span>
                         @elseif($order->status == 'paid')
-                            <span class="badge bg-success">
-                                Paid
-                            </span>
+                        <span class="badge bg-success">
+                            Paid
+                        </span>
                         @else
-                            <span class="badge bg-secondary">
-                                {{ $order->status }}
-                            </span>
+                        <span class="badge bg-secondary">
+                            {{ $order->status }}
+                        </span>
                         @endif
                     </td>
 
@@ -61,7 +65,7 @@
                         @if($order->status == 'pending')
 
                         <a href="{{ route('orders.pay', $order->id) }}"
-                           class="btn btn-success btn-sm">
+                            class="btn btn-success btn-sm">
                             Bayar
                         </a>
 

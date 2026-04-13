@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Barang;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Picqer\Barcode\BarcodeGeneratorPNG;
 
 class BarangController extends Controller
 {
@@ -74,10 +75,8 @@ class BarangController extends Controller
         $startX = $request->start_x;
         $startY = $request->start_y;
 
-        // Hitung posisi mulai
         $startIndex = (($startY - 1) * 5) + $startX;
 
-        // Grid kosong 40 slot
         $grid = array_fill(0, 40, null);
 
         $i = $startIndex - 1;
@@ -92,5 +91,18 @@ class BarangController extends Controller
         $pdf = Pdf::loadView('barang.pdf', compact('grid'));
 
         return $pdf->stream('label.pdf');
+    }
+
+    public function tagHarga($id)
+    {
+        $barang = Barang::findOrFail($id);
+
+        $generator = new BarcodeGeneratorPNG();
+
+        $barcode = base64_encode(
+            $generator->getBarcode($barang->id_barang, $generator::TYPE_CODE_128)
+        );
+
+        return view('barang.tag_harga', compact('barang','barcode'));
     }
 }

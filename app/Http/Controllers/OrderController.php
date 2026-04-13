@@ -22,29 +22,34 @@ class OrderController extends Controller
     {
         $order = Order::findOrFail($id);
 
-        // Midtrans Config
-        \Midtrans\Config::$serverKey = config('services.midtrans.server_key');
-        \Midtrans\Config::$isProduction = false;
-        \Midtrans\Config::$isSanitized = true;
-        \Midtrans\Config::$is3ds = true;
+        Config::$serverKey = config('services.midtrans.server_key');
+        Config::$isProduction = false;
+        Config::$isSanitized = true;
+        Config::$is3ds = true;
 
         $params = [
             'transaction_details' => [
                 'order_id' => 'ORDER-' . $order->id . '-' . time(),
-                'gross_amount' => (int) $order->total_price,
+                'gross_amount' => (int) $order->total_price
             ],
+
+            'item_details' => [
+                [
+                    'id' => $order->id,
+                    'price' => (int) $order->total_price,
+                    'quantity' => 1,
+                    'name' => 'Pesanan Kantin'
+                ]
+            ],
+
             'customer_details' => [
-                'first_name' => $order->customer_name ?? 'Guest',
+                'first_name' => $order->customer_name ?? 'Guest'
             ]
         ];
 
-        try {
-            $snapToken = \Midtrans\Snap::getSnapToken($params);
+        $snapToken = Snap::getSnapToken($params);
 
-            return view('orders.pay', compact('snapToken', 'order'));
-        } catch (\Exception $e) {
-            return $e->getMessage();
-        }
+        return view('orders.pay', compact('snapToken', 'order'));
     }
 
     public function selectVendor()

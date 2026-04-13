@@ -57,7 +57,7 @@
 
             onSuccess: function(result) {
                 alert("Pembayaran berhasil!");
-                window.location.href = "/orders/success/{{ $order->id }}";
+                window.location.href = "{{ route('orders.success', $order->id) }}";
             },
 
             onPending: function(result) {

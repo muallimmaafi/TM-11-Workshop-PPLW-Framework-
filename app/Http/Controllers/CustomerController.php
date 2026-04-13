@@ -11,7 +11,7 @@ class CustomerController extends Controller
     {
         $vendors = Vendor::all();
 
-        return view('vendors', compact('vendors'));
+        return view('vendors.index', compact('vendors'));
     }
 
     public function menus($id)

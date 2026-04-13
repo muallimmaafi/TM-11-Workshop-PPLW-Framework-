@@ -187,7 +187,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/orders/create/{vendor}', [OrderController::class, 'create'])->name('orders.create');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::get('/orders/{id}/pay', [OrderController::class, 'pay'])->name('orders.pay');
-    Route::get('/orders/success/{id}', [OrderController::class, 'success'])->name('orders.success');
+    Route::get('/orders/success/{id}', [OrderController::class, 'success'])
+        ->name('orders.success');
+
+    Route::get('/scan-menu', function () {
+        return view('orders.scan_menu');
+    })->name('orders.scanMenu');
 });
 
 require __DIR__ . '/auth.php';
