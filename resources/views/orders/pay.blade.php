@@ -61,7 +61,8 @@
             },
 
             onPending: function(result) {
-                alert("Menunggu pembayaran");
+                alert("Pembayaran sedang diproses");
+                window.location.href = "{{ route('orders.success', $order->id) }}";
             },
 
             onError: function(result) {

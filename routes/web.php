@@ -1,22 +1,23 @@
 <?php
 
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PdfController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TransaksiController;
+use App\Http\Controllers\VendorController;
+use App\Http\Controllers\WilayahController;
 use App\Models\Buku;
 use App\Models\Kategori;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
-use App\Http\Controllers\WilayahController;
-use App\Http\Controllers\TransaksiController;
-use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\VendorController;
-use App\Http\Controllers\MenuController;
-use App\Http\Controllers\OrderController;
 
 Route::get('/', function () {
     return view('landing');
@@ -193,6 +194,41 @@ Route::middleware('auth')->group(function () {
     Route::get('/scan-menu', function () {
         return view('orders.scan_menu');
     })->name('orders.scanMenu');
+
+    Route::get('/scan-barcode', function () {
+        return view('barcode.scan');
+    })->name('barcode.scan');
+
+    Route::get('/barang/get/{id}', function ($id) {
+
+        $barang = DB::table('barang')
+            ->where('id_barang', $id)
+            ->first();
+
+        if (!$barang) {
+            return response()->json(null);
+        }
+
+        return response()->json($barang);
+    });
+
+    Route::get('/order/qrcode/{id}', function ($id) {
+
+        $order = DB::table('orders')->where('id', $id)->first();
+
+        return view('orders.qrcode', compact('order'));
+    })->name('orders.qrcode');
+
+    Route::get('/scan-order', function () {
+        return view('orders.scan');
+    })->name('scan.order');
+
+    Route::get('/orders/get/{id}', function ($id) {
+
+        $order = \App\Models\Order::find($id);
+
+        return response()->json($order);
+    });
 });
 
 require __DIR__ . '/auth.php';

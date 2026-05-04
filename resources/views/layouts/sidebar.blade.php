@@ -119,5 +119,19 @@
             </a>
         </li>
 
+        <li class="nav-item {{ request()->routeIs('barcode.scan') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('barcode.scan') }}">
+                <span class="menu-title">Scan Barcode</span>
+                <i class="mdi mdi-barcode-scan menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item {{ request()->routeIs('scan.order') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('scan.order') }}">
+                <span class="menu-title">Scan Pesanan</span>
+                <i class="mdi mdi-qrcode-scan menu-icon"></i>
+            </a>
+        </li>
+
     </ul>
 </nav>

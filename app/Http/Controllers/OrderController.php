@@ -112,7 +112,6 @@ class OrderController extends Controller
         $order->status = 'paid';
         $order->save();
 
-        return redirect()->route('orders.index')
-            ->with('success', 'Pembayaran berhasil!');
+        return redirect()->route('orders.qrcode', $order->id);
     }
 }
