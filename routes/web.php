@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\VendorController;
 use App\Http\Controllers\WilayahController;
+use App\Http\Controllers\TokoController;
 use App\Models\Buku;
 use App\Models\Kategori;
 use App\Models\User;
@@ -229,6 +230,16 @@ Route::middleware('auth')->group(function () {
 
         return response()->json($order);
     });
+
+    Route::get('/kunjungan-toko', [TokoController::class, 'kunjungan'])->name('kunjungan-toko');
+
+    Route::get('/get-toko/{barcode}', [TokoController::class, 'getToko'])->name('get-toko');
+
+    Route::get('/toko', [TokoController::class, 'index'])->name('toko.index');
+
+    Route::get('/toko/create', [TokoController::class, 'create'])->name('toko.create');
+
+    Route::post('/toko/store', [TokoController::class, 'store'])->name('toko.store');
 });
 
 require __DIR__ . '/auth.php';

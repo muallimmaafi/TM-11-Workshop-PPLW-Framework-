@@ -133,5 +133,18 @@
             </a>
         </li>
 
+        <li class="nav-item {{ request()->routeIs('kunjungan-toko') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('kunjungan-toko') }}">
+                <span class="menu-title">Kunjungan Toko</span>
+                <i class="mdi mdi-map-marker-radius menu-icon"></i>
+            </a>
+        </li>
+
+        <li class="nav-item {{ request()->routeIs('toko.index') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('toko.index') }}">
+                <span class="menu-title">Daftar Toko</span>
+                <i class="mdi mdi-store menu-icon"></i>
+            </a>
+        </li>
     </ul>
 </nav>

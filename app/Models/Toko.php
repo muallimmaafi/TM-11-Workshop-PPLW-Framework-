@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Toko extends Model
+{
+    protected $table = 'toko';
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'barcode',
+        'nama_toko',
+        'latitude',
+        'longitude',
+        'accuracy'
+    ];
+}
