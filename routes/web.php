@@ -10,6 +10,7 @@ use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\VendorController;
 use App\Http\Controllers\WilayahController;
 use App\Http\Controllers\TokoController;
+use App\Http\Controllers\AntrianController;
 use App\Models\Buku;
 use App\Models\Kategori;
 use App\Models\User;
@@ -243,6 +244,22 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__ . '/auth.php';
+
+Route::get('/', fn() => redirect()->route('antrian.guest'));
+
+Route::get('/guest',         [AntrianController::class, 'guest'])->name('antrian.guest');
+Route::get('/tiket/{antrian}', [AntrianController::class, 'tiket'])->name('antrian.tiket');
+Route::get('/admin',         [AntrianController::class, 'admin'])->name('antrian.admin');
+Route::get('/papan',         [AntrianController::class, 'papan'])->name('antrian.papan');
+
+Route::get('/sse/antrian',   [AntrianController::class, 'stream'])->name('antrian.stream');
+
+Route::post('/antrian/daftar',                      [AntrianController::class, 'daftar'])->name('antrian.daftar');
+Route::post('/antrian/panggil',                     [AntrianController::class, 'panggil'])->name('antrian.panggil');
+Route::post('/antrian/{antrian}/panggil-terlambat', [AntrianController::class, 'panggilTerlambat'])->name('antrian.panggilTerlambat');
+Route::post('/antrian/{antrian}/terlambat',         [AntrianController::class, 'tandaiTerlambat'])->name('antrian.terlambat');
+Route::post('/antrian/{antrian}/selesai',           [AntrianController::class, 'selesai'])->name('antrian.selesai');
+Route::post('/antrian/reset',                       [AntrianController::class, 'reset'])->name('antrian.reset');
 
 Route::get('/auth/google', function () {
     return Socialite::driver('google')->redirect();
