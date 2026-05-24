@@ -245,6 +245,10 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__ . '/auth.php';
 
+Route::get('/scanner', function () {
+    return view('nfc-scanner');
+});
+
 Route::get('/', fn() => redirect()->route('antrian.guest'));
 
 Route::get('/guest',         [AntrianController::class, 'guest'])->name('antrian.guest');
@@ -260,6 +264,7 @@ Route::post('/antrian/{antrian}/panggil-terlambat', [AntrianController::class, '
 Route::post('/antrian/{antrian}/terlambat',         [AntrianController::class, 'tandaiTerlambat'])->name('antrian.terlambat');
 Route::post('/antrian/{antrian}/selesai',           [AntrianController::class, 'selesai'])->name('antrian.selesai');
 Route::post('/antrian/reset',                       [AntrianController::class, 'reset'])->name('antrian.reset');
+
 
 Route::get('/auth/google', function () {
     return Socialite::driver('google')->redirect();
